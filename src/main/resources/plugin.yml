@@ -1,0 +1,30 @@
+name: AdvancedFriends
+version: ${project.version}
+main: me.execute.advancedfriends.AdvancedFriends
+api-version: 1.20
+author: execute
+description: A modern friends system with GUI, party invites and social features.
+
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  friend:
+    description: Main friends command
+    usage: /friend <add|remove|accept|deny|list|requests|gui|toggle|tp|party>
+    aliases: [f, friends]
+  fmsg:
+    description: Send a private message to a friend
+    usage: /fmsg <player> <message>
+    aliases: [fm, friendmsg, friendmessage]
+
+permissions:
+  advancedfriends.use:
+    description: Allows use of the friends system
+    default: true
+  advancedfriends.admin:
+    description: Admin access (bypass friend limits, etc.)
+    default: op
+  advancedfriends.reload:
+    description: Allows reloading the plugin
+    default: op
