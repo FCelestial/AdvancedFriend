@@ -2,7 +2,7 @@ name: MiragEdgeFriends
 version: ${project.version}
 main: top.miragedge.friends.MiragEdgeFriends
 api-version: 1.26
-author: MiragEdge
+authors: [execute, MiragEdge]
 description: 锐界好友系统 - 好友、队伍、亲密度、分组、生日、黑名单
 
 softdepend:
