@@ -1,0 +1,21 @@
+# Build output
+target/
+*.jar
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python scripts (not part of the plugin)
+*.py
+cp.txt
+
+# Git
+*.orig
+*.rej

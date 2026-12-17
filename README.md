@@ -1,4 +1,16 @@
-# AdvancedFriends
+# MiragEdgeFriends
+
+MiragEdgeFriends is a Minecraft friends plugin for Paper 26.2 and Java 25. FCelestial modified [AdvancedFriends](https://github.com/3xecute/AdvancedFriend) by execute (3xecute) starting on 2026-08-22. The fork adds Chinese localization, Java and Bedrock menus, and expanded social features.
+
+The fork is distributed under the [GNU General Public License, version 3](LICENSE). The original project documentation follows.
+
+## Build MiragEdgeFriends
+
+With JDK 25 and Maven installed, run `mvn verify` from the repository root. The plugin JAR is `target/MiragEdgeFriends-1.1.0.jar`.
+
+---
+
+## AdvancedFriends (upstream documentation)
 
 A free, feature-complete friends plugin for Paper / Spigot servers.
 

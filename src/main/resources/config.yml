@@ -17,16 +17,13 @@ update-checker:
 # -----------------------------------------------
 max-friends: 50              # Maximum friends per player (-1 for unlimited)
 friend-request-expire: 60    # Seconds until a friend request expires (0 to disable)
-teleport-delay: 3            # Seconds before teleport executes (0 for instant)
-teleport-warmup-cancel-on-move: true  # Cancel TP if player moves during warmup
-
 party-command: "f party invite %player%"
 
 # -----------------------------------------------
 # GUI Settings
 # -----------------------------------------------
 gui:
-  title: "&0&l✦ &r<gradient:#FF8C00:#FFD700>Friends</gradient>"
+  title: "&0&l✦ &r<gradient:#FF8C00:#FFD700>好友列表</gradient>"
   size: 54            # Must be 9, 18, 27, 36, 45, or 54
   friends-per-page: 45
 
@@ -61,91 +58,97 @@ sounds:
 # -----------------------------------------------
 messages:
   # Main plugin prefix — supports & codes, &#hex and <gradient:#start:#end>text</gradient>
-  prefix: "<gradient:#FF8C00:#FFD700>Friends » </gradient>"
+  prefix: "<gradient:#FF8C00:#FFD700>好友 » </gradient>"
   # Party prefix — same format supported
-  party-prefix: "<gradient:#FF8C00:#FFD700>Party » </gradient>"
-  no-permission: "&cYou do not have permission to do that."
-  player-not-found: "&cPlayer &e%player% &cwas not found."
-  player-offline: "&cPlayer &e%player% &cis offline."
-  player-not-friend: "&c%player% is not in your friend list."
-  cannot-add-self: "&cYou cannot add yourself as a friend."
-  already-friends: "&cYou are already friends with %player%."
-  not-friends: "&cYou are not friends with %player%."
-  friends-full: "&cYour friend list is full! (&e%max% max&c)"
-  target-friends-full: "&c%player%'s friend list is full."
-  plugin-reloaded: "&aAdvancedFriends has been reloaded."
+  party-prefix: "<gradient:#FF8C00:#FFD700>队伍 » </gradient>"
+  no-permission: "&c你没有权限执行此操作。"
+  player-not-found: "&c未找到玩家 &e%player%&c。"
+  player-offline: "&c玩家 &e%player% &c不在线。"
+  player-not-friend: "&c%player% 不在你的好友列表中。"
+  cannot-add-self: "&c你不能把自己添加为好友。"
+  already-friends: "&c你和 %player% 已经是好友了。"
+  not-friends: "&c你和 %player% 还不是好友。"
+  friends-full: "&c你的好友列表已满！（上限 &e%max% 个&c）"
+  target-friends-full: "&c%player% 的好友列表已满。"
+  plugin-reloaded: "&a锐界社交已重新加载。"
 
   # Requests
-  request-sent: "&aFriend request sent to &e%player%&a!"
-  request-already-sent: "&cYou already sent a friend request to %player%."
-  request-received: "&e%player% &fsent you a friend request!"
-  request-accepted: "&aYou are now friends with &e%player%&a!"
-  request-accepted-notify: "&e%player% &aaccepted your friend request!"
-  request-denied: "&cYou denied &e%player%&c's friend request."
-  request-denied-notify: "&e%player% &cdenied your friend request."
-  request-expired: "&cYour friend request to &e%player% &chas expired."
-  request-expired-target: "&cYour friend request from &e%player% &chas expired."
-  no-pending-request: "&cYou have no pending friend request from %player%."
-  request-accept-hover: "&aClick to accept"
-  request-deny-hover: "&cClick to deny"
+  request-sent: "&a已向 &e%player%&a 发送好友请求！"
+  request-already-sent: "&c你已经向 %player% 发送过好友请求了。"
+  request-received: "&e%player% &f向你发送了好友请求！"
+  request-accepted: "&a你和 &e%player%&a 已成为好友！"
+  request-accepted-notify: "&e%player% &a接受了你的好友请求！"
+  request-denied: "&c你拒绝了 &e%player%&c 的好友请求。"
+  request-denied-notify: "&e%player% &c拒绝了你的好友请求。"
+  request-expired: "&c你发送给 &e%player% &c的好友请求已过期。"
+  request-expired-target: "&c来自 &e%player% &c的好友请求已过期。"
+  no-pending-request: "&c%player% 没有向你发送待处理的好友请求。"
+  request-accept-hover: "&a点击接受"
+  request-deny-hover: "&c点击拒绝"
 
   # Friends
-  friend-added: "&aYou are now friends with &e%player%&a!"
-  friend-removed: "&cYou removed &e%player% &cfrom your friends list."
-  friend-removed-notify: "&e%player% &cremoved you from their friends list."
+  friend-added: "&a你和 &e%player%&a 已成为好友！"
+  friend-removed: "&c你已将 &e%player% &c从好友列表中移除。"
+  friend-removed-notify: "&e%player% &c将你从其好友列表中移除了。"
 
   # Join Notifications
-  friend-join: "&b%player% &ajoined the server!"
-  friend-quit: "&b%player% &cleft the server."
+  friend-join: "&b%player% &a加入了服务器！"
+  friend-quit: "&b%player% &c离开了服务器。"
 
   # Friend List
-  no-friends: "&cYou have no friends yet. Use &e/friend add <player> &cto add some!"
-  friend-list-header: "&8&m---&r &bFriends &7(%online%/%total% online) &8&m---"
-  friend-list-entry-online: " &a● &e%player% &7(Online)"
-  friend-list-entry-offline: " &7● &e%player% &7(Offline)"
+  no-friends: "&c你还没有好友。使用 &e/friend add <玩家> &c来添加好友吧！"
+  friend-list-header: "&8&m---&r &b好友 &7(%online%/%total% 在线) &8&m---"
+  friend-list-entry-online: " &a● &e%player% &7(在线)"
+  friend-list-entry-offline: " &7● &e%player% &7(离线)"
 
   # Requests list
-  no-requests: "&cYou have no pending friend requests."
-  requests-header: "&8&m---&r &bPending Requests &8&m---"
-  requests-entry: " &e%player% &7(expires in &f%seconds%s&7)"
+  no-requests: "&c你没有任何待处理的好友请求。"
+  requests-header: "&8&m---&r &b待处理请求 &8&m---"
+  requests-entry: " &e%player% &7(剩余 &f%seconds%秒&7)"
 
   # Private Messages
-  msg-format-sent: "&7[&bFriend &7→ &e%player%&7] &f%message%"
-  msg-format-received: "&7[&e%player% &7→ &bFriend&7] &f%message%"
-  msg-no-recipient: "&cYou have nobody to reply to."
-
-  # Teleport
-  tp-request-sent: "&aTeleport request sent to &e%player%&a."
-  tp-request-received: "&e%player% &fwants to teleport to you."
-  tp-request-accept-hover: "&aClick to accept"
-  tp-request-deny-hover: "&cClick to deny"
-  tp-accepted: "&aTeleport accepted. Teleporting in &e%seconds% &aseconds..."
-  tp-accepted-notify: "&e%player% &aaccepted your teleport request."
-  tp-denied: "&cYou denied &e%player%&c's teleport request."
-  tp-denied-notify: "&e%player% &cdenied your teleport request."
-  tp-cancelled-move: "&cTeleport cancelled — you moved!"
-  tp-success: "&aTeleported to &e%player%&a!"
-  tp-disabled: "&c%player% has teleportation disabled."
-  tp-already-sent: "&cYou already sent a teleport request to %player%."
+  msg-format-sent: "&7[&b好友 &7→ &e%player%&7] &f%message%"
+  msg-format-received: "&7[&e%player% &7→ &b好友&7] &f%message%"
+  msg-no-recipient: "&c没有可回复的对象。"
 
   # Party
-  party-invite-sent: "&aParty invite sent to &e%player%&a!"
-  party-disabled: "&c%player% has party invites disabled."
+  party-invite-sent: "&a已向 &e%player%&a 发送队伍邀请！"
+  party-disabled: "&c%player% 已关闭队伍邀请。"
 
   # Toggle
-  toggle-requests-on: "&aFriend requests are now &aenabled&a."
-  toggle-requests-off: "&cFriend requests are now &cdisabled&c."
-  toggle-join-on: "&aFriend join notifications are now &aenabled&a."
-  toggle-join-off: "&cFriend join notifications are now &cdisabled&c."
-  toggle-tp-on: "&aTeleport requests are now &aenabled&a."
-  toggle-tp-off: "&cTeleport requests are now &cdisabled&c."
-  toggle-party-on: "&aParty invites are now &aenabled&a."
-  toggle-party-off: "&cParty invites are now &cdisabled&c."
+  toggle-requests-on: "&a好友请求已开启。"
+  toggle-requests-off: "&c好友请求已关闭。"
+  toggle-join-on: "&a上线通知已开启。"
+  toggle-join-off: "&c上线通知已关闭。"
+  toggle-party-on: "&a队伍邀请已开启。"
+  toggle-party-off: "&c队伍邀请已关闭。"
 
   # GUI item lore
-  gui-lore-online: "&aOnline"
-  gui-lore-offline: "&7Offline"
-  gui-lore-left-click: "&7Left Click &8» &fMessage"
-  gui-lore-right-click: "&7Right Click &8» &fTeleport Request"
-  gui-lore-shift-click: "&7Shift Click &8» &fRemove Friend"
-  gui-lore-middle-click: "&7Middle Click &8» &fParty Invite"
+  gui-lore-online: "&a在线"
+  gui-lore-offline: "&7离线"
+  gui-lore-left-click: "&7左键点击 &8» &f发送消息"
+  gui-lore-right-click: "&7右键点击 &8» &f使用 /tpa 传送"
+  gui-lore-shift-click: "&7Shift点击 &8» &f删除好友"
+  gui-lore-middle-click: "&7中键点击 &8» &f队伍邀请"
+
+  # Summon
+  summon-request-sent: "&a已向 &e%player% &a发送召唤请求。"
+  summon-request-received: "&e%player% &a想要召唤你！"
+  summon-accepted: "&a你已被传送到 &e%player% &a身边。"
+  summon-accepted-notify: "&e%player% &a已接受召唤。"
+  summon-declined: "&c已拒绝召唤请求。"
+  summon-declined-notify: "&e%player% &c拒绝了你的召唤请求。"
+  summon-expired: "&c召唤请求已过期。"
+  summon-cooldown: "&c召唤冷却中，请等待 &e%seconds% &c秒。"
+  summon-insufficient-intimacy: "&c亲密度不足，需要亲密等级 5 才能召唤好友。"
+  summon-insufficient-balance: "&c余额不足，召唤需要 &e%cost% &c灵叶。"
+  summon-target-offline: "&c发起召唤的玩家已离线。"
+  summon-no-pending: "&c你没有待处理的召唤请求。"
+
+  # Offline Messages
+  offline-messages-unread: "&a你有 &e%count% &a条未读离线留言！使用 &f/friend gui &a查看。"
+  offline-messages-empty: "&c你暂时没有离线留言。"
+  offline-messages-sent: "&a留言已发送，&e%player% &a上线后将收到你的消息。"
+
+  # Anniversary
+  anniversary-today: "&d今天是 &e%player% &d成为好友的纪念日！"

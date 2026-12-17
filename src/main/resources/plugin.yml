@@ -1,30 +1,42 @@
-name: AdvancedFriends
+name: MiragEdgeFriends
 version: ${project.version}
-main: me.execute.advancedfriends.AdvancedFriends
-api-version: 1.20
-author: execute
-description: A modern friends system with GUI, party invites and social features.
+main: top.miragedge.friends.MiragEdgeFriends
+api-version: 1.26
+author: MiragEdge
+description: 锐界好友系统 - 好友、队伍、亲密度、分组、生日、黑名单
 
 softdepend:
   - PlaceholderAPI
 
 commands:
   friend:
-    description: Main friends command
+    description: 好友系统主命令
     usage: /friend <add|remove|accept|deny|list|requests|gui|toggle|tp|party>
-    aliases: [f, friends]
+    aliases: [f, friends, 好友]
   fmsg:
-    description: Send a private message to a friend
+    description: 向好友发送私聊消息
     usage: /fmsg <player> <message>
-    aliases: [fm, friendmsg, friendmessage]
+    aliases: [fm, friendmsg, 私聊]
 
 permissions:
-  advancedfriends.use:
-    description: Allows use of the friends system
+  miragedgefriends.use:
+    description: 允许使用好友系统
     default: true
-  advancedfriends.admin:
-    description: Admin access (bypass friend limits, etc.)
+  miragedgefriends.note:
+    description: 允许设置好友备注
+    default: true
+  miragedgefriends.birthday:
+    description: 允许设置和查看生日
+    default: true
+  miragedgefriends.blacklist:
+    description: 允许使用黑名单功能
+    default: true
+  miragedgefriends.group:
+    description: 允许使用好友分组功能
+    default: true
+  miragedgefriends.admin:
+    description: 管理员权限（绕过好友上限等）
     default: op
-  advancedfriends.reload:
-    description: Allows reloading the plugin
+  miragedgefriends.reload:
+    description: 允许重载插件
     default: op
