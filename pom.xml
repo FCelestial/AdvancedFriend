@@ -28,7 +28,7 @@
         </repository>
         <repository>
             <id>opencollab-snapshot</id>
-            <url>https://repo.opencollab.io/main/</url>
+            <url>https://repo.opencollab.dev/main/</url>
         </repository>
     </repositories>
 
